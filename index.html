@@ -103,9 +103,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--text); }
 
 <main>
 <div class="hero"><div class="wrap">
-  <div class="eyebrow">LITE Hub 2.0</div>
+  <div class="eyebrow">LITE Hub 2.1</div>
   <h1>프로그램 하나,<br><span>사이트 하나.</span></h1>
-  <p>Prompt Queue · Trade · LITE LocalAI · CQB LITE AI · LITE GAMES 통합 관리를 한 창에서 켜고 끄고 봅니다. 휴대폰이나 다른 PC 에서는 같은 화면을 Tailscale 로 엽니다.</p>
+  <p>Prompt Queue · Trade · LITE LocalAI · CQB LITE AI · LITE GAMES 통합 관리를 한 창에서 켜고 끄고 봅니다. 문서 비밀번호 풀기 · PDF 쪽 편집 · 사진 현상 편집 도구도 함께 들어 있습니다. 휴대폰이나 다른 PC 에서는 같은 화면을 Tailscale 로 엽니다.</p>
   <div class="btns"><a class="btn primary" href="#install">설치</a><a class="btn" href="https://github.com/blendk0/lite-hub">소스 보기</a></div>
 
   <div class="shot" role="img" aria-label="LITE Hub 프로그램 화면: 왼쪽 메뉴와 서비스 목록">
@@ -184,14 +184,14 @@ footer a { text-decoration: none; } footer a:hover { color: var(--text); }
   <div>
 <pre><span class="c"># 설치 파일 만들기 (소스에서)</span>
 powershell -ExecutionPolicy Bypass -File build.ps1
-<span class="c"># → dist\LITEHub-Setup-2.0.0.exe</span>
+<span class="c"># → dist\LITEHub-Setup-2.1.0.exe</span>
 
 <span class="c"># 조용한 설치</span>
-LITEHub-Setup-2.0.0.exe /VERYSILENT ^
+LITEHub-Setup-2.1.0.exe /VERYSILENT ^
   /COMPONENTS="hub,pq,manage" /TASKS="autostart,watchdog"
 
 <span class="c"># 연결만</span>
-LITEHub-Setup-2.0.0.exe /TYPE=client /REMOTE=https://&lt;PC&gt;.ts.net/</pre>
+LITEHub-Setup-2.1.0.exe /TYPE=client /REMOTE=https://&lt;PC&gt;.ts.net/</pre>
   </div>
 </div></section>
 </main>

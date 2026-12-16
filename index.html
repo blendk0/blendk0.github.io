@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LITE Hub</title>
+<meta name="description" content="LITE Hub — 하나의 프로그램, 하나의 사이트. Prompt Queue · Trade · LITE LocalAI · CQB LITE AI · LITE GAMES 를 한곳에서 켜고 끄고 봅니다.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  --bg: #111111; --surface: #191919; --raise: #222222; --line: #313131; --line-soft: #2a2a2a;
+  --text: #eeeeee; --text-2: #b4b4b4; --muted: #7b7b7b; --ok: #30a46c;
+  --mono: 'Cascadia Mono', Consolas, 'D2Coding', monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font: 16px/1.65 Pretendard, 'Malgun Gothic', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+header.top { border-bottom: 1px solid var(--line-soft); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+header.top img { width: 22px; height: 22px; }
+header.top b { font-weight: 600; letter-spacing: -.01em; }
+header.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; color: var(--text-2); }
+header.top nav a { text-decoration: none; }
+header.top nav a:hover { color: var(--text); }
+
+.hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line-soft); }
+.hero .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin: 18px 0 22px; }
+.hero h1 span { color: var(--muted); }
+.hero p { max-width: 620px; font-size: 18px; color: var(--text-2); margin: 0 0 34px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border: 1px solid var(--line); text-decoration: none; font-weight: 500; font-size: 15px; }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.primary:hover { background: #fff; }
+.btn:not(.primary):hover { background: var(--raise); }
+
+/* 허브 화면 모형 (실제 구조: 왼쪽 메뉴 · 앱 화면 탭 · 상태) */
+.shot { margin-top: 64px; border: 1px solid var(--line); background: var(--surface); display: grid; grid-template-columns: 210px 1fr; min-height: 360px; }
+.shot .side { border-right: 1px solid var(--line-soft); padding: 16px 10px; font-size: 13.5px; }
+.shot .side .brand { display: flex; gap: 8px; align-items: center; padding: 0 8px 16px; font-weight: 600; }
+.shot .side .brand img { width: 18px; }
+.shot .side .it { padding: 6px 8px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+.shot .side .it.on { background: var(--raise); color: var(--text); }
+.shot .side .cap { font-size: 11.5px; color: var(--muted); padding: 14px 8px 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+.dot.off { background: var(--muted); }
+.shot .main { padding: 22px 26px; }
+.shot .main h3 { margin: 0 0 16px; font-size: 15px; font-weight: 600; }
+.rows { border: 1px solid var(--line-soft); }
+.row { display: grid; grid-template-columns: 1.3fr 1fr 80px 90px; gap: 12px; align-items: center; padding: 11px 14px; font-size: 13.5px; border-top: 1px solid var(--line-soft); }
+.row:first-child { border-top: 0; color: var(--muted); font-size: 12px; }
+.row .st { display: flex; align-items: center; gap: 7px; color: var(--text-2); }
+.row code { font-family: var(--mono); font-size: 12.5px; color: var(--text-2); }
+
+section { padding: 80px 0; border-bottom: 1px solid var(--line-soft); }
+section h2 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 12px; font-weight: 700; }
+section .lead { color: var(--text-2); max-width: 640px; margin: 0 0 40px; }
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--line-soft); border-left: 1px solid var(--line-soft); }
+.app { padding: 26px 24px 28px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.app .k { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.app h3 { margin: 6px 0 10px; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.app p { margin: 0; color: var(--text-2); font-size: 15px; }
+.app ul { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-2); }
+.app li { padding: 5px 0; border-top: 1px solid var(--line-soft); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.facts { margin: 0; padding: 0; list-style: none; }
+.facts li { padding: 16px 0; border-top: 1px solid var(--line-soft); }
+.facts li b { display: block; font-weight: 600; margin-bottom: 4px; }
+.facts li span { color: var(--text-2); font-size: 15px; }
+pre { margin: 0; background: var(--surface); border: 1px solid var(--line-soft); padding: 18px 20px; font: 13px/1.75 var(--mono); color: var(--text-2); overflow-x: auto; }
+pre .c { color: var(--muted); }
+
+footer { padding: 36px 0 60px; color: var(--muted); font-size: 13.5px; }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+
+@media (max-width: 760px) {
+  .hero { padding: 64px 0 48px; }
+  .shot { grid-template-columns: 1fr; } .shot .side { display: none; }
+  .row { grid-template-columns: 1.4fr 1fr 70px; } .row > :nth-child(2) { display: none; }
+  .split { grid-template-columns: 1fr; gap: 32px; }
+  header.top nav { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero p, .hero .btns, .shot { animation: up .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero p { animation-delay: .06s; } .hero .btns { animation-delay: .12s; } .shot { animation-delay: .2s; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.png" alt=""><b>LITE Hub</b>
+  <nav><a href="#apps">구성</a><a href="#how">동작 방식</a><a href="#install">설치</a><a href="https://github.com/blendk0/lite-hub">GitHub</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">LITE Hub 2.0</div>
+  <h1>프로그램 하나,<br><span>사이트 하나.</span></h1>
+  <p>Prompt Queue · Trade · LITE LocalAI · CQB LITE AI · LITE GAMES 통합 관리를 한 창에서 켜고 끄고 봅니다. 휴대폰이나 다른 PC 에서는 같은 화면을 Tailscale 로 엽니다.</p>
+  <div class="btns"><a class="btn primary" href="#install">설치</a><a class="btn" href="https://github.com/blendk0/lite-hub">소스 보기</a></div>
+
+  <div class="shot" role="img" aria-label="LITE Hub 프로그램 화면: 왼쪽 메뉴와 서비스 목록">
+    <div class="side">
+      <div class="brand"><img src="icon.png" alt="">LITE Hub</div>
+      <div class="it on">개요</div><div class="it">프로그램</div><div class="it">시스템</div><div class="it">활동 기록</div><div class="it">유지보수</div>
+      <div class="cap">앱 화면</div>
+      <div class="it"><i class="dot"></i>Prompt Queue</div><div class="it"><i class="dot"></i>Trade</div>
+      <div class="it"><i class="dot"></i>LITE LocalAI</div><div class="it"><i class="dot off"></i>CQB LITE AI</div><div class="it"><i class="dot"></i>LITE GAMES</div>
+    </div>
+    <div class="main">
+      <h3>서비스</h3>
+      <div class="rows">
+        <div class="row"><span>이름</span><span>주소</span><span>포트</span><span>상태</span></div>
+        <div class="row"><span>Prompt Queue</span><code>/pq/</code><code>47950</code><span class="st"><i class="dot"></i>실행 중</span></div>
+        <div class="row"><span>Trade</span><code>/trade/</code><code>8765</code><span class="st"><i class="dot"></i>실행 중</span></div>
+        <div class="row"><span>LITE LocalAI</span><code>/localai/</code><code>47960</code><span class="st"><i class="dot"></i>실행 중</span></div>
+        <div class="row"><span>CQB LITE AI</span><code>/cqb/</code><code>47810</code><span class="st"><i class="dot off"></i>꺼짐</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section id="apps"><div class="wrap">
+  <h2>들어 있는 것</h2>
+  <p class="lead">앱은 각자 독립된 서버로 돕니다. 하나가 멈춰도 나머지와 허브는 그대로이고, 오류는 그 앱 화면에만 뜹니다.</p>
+  <div class="apps">
+    <div class="app"><div class="k">pq · 47950</div><h3>Prompt Queue</h3><p>Claude Code 에 맡길 프롬프트를 차례대로 실행합니다. 한도에 닿으면 초기화까지 기다렸다가 같은 세션으로 이어 갑니다.</p>
+      <ul><li>Claude Code 처럼 / 명령 목록 · 스킬 · 플러그인</li><li>실행 중 Ctrl+Enter 로 바로 끼워 보내기</li><li>승인 정책 · 선택 질문 자동 처리</li></ul></div>
+    <div class="app"><div class="k">trade · 8765</div><h3>Trade</h3><p>국내 주식 자동 매매 서버. 후보 정리, 직접 매수·매도, 4자리 주문 비밀번호.</p>
+      <ul><li>PC 켤 때 로그인 전 실행</li><li>한 계좌 = PC 한 대</li><li>허브 로그인 = Trade 접속 비밀번호</li></ul></div>
+    <div class="app"><div class="k">localai · 47960</div><h3>LITE LocalAI</h3><p>인터넷 없이 이 PC 에서만 도는 AI. 대화 · 코드 · 한글/PDF 문서 · 이미지 · 내 자료 검색.</p>
+      <ul><li>llama.cpp(Vulkan), OpenAI 호환 API</li><li>게임·언리얼이 GPU 를 쓰면 모델을 내림</li><li>허브 안 탭으로 열림</li></ul></div>
+    <div class="app"><div class="k">cqb · 47810</div><h3>CQB LITE AI</h3><p>CQB LITE(언리얼) 학습 서버. 프로젝트가 있는 PC 에서만, 자동 시작 없이 직접 켭니다.</p></div>
+    <div class="app"><div class="k">manage</div><h3>LITE GAMES 통합 관리</h3><p>LITE GAMES 사이트와 게임 배포를 관리하는 화면을 허브 안에서 엽니다.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap split">
+  <div>
+    <h2>동작 방식</h2>
+    <p class="lead">허브는 게이트웨이(127.0.0.1:47900) · 감독자 · 관리 창입니다. 앱 서버는 허브 밖에서 따로 돌아서, 허브를 다시 켜거나 업데이트해도 끊기지 않습니다.</p>
+    <ul class="facts">
+      <li><b>로그인 한 번</b><span>허브에 들어갈 때 한 번. 앱마다 다시 묻지 않습니다.</span></li>
+      <li><b>장애 감시와 복구</b><span>비정상 종료 · 응답 없음 · 포트 충돌을 기록하고, 켜 둔 서비스만 간격을 늘려 가며 다시 켭니다.</span></li>
+      <li><b>업데이트와 되돌리기</b><span>검증 → 백업 → 그 서비스만 교체 → 헬스 체크 → 실패하면 자동 롤백.</span></li>
+      <li><b>원격</b><span>Tailscale 안에서만. Prompt Queue 와 LITE LocalAI 는 이 PC 에서만 엽니다.</span></li>
+    </ul>
+  </div>
+  <div>
+<pre><span class="c">설치 폴더 (%LOCALAPPDATA%\Programs\LITE Hub)</span>
+├── Hub\LITEHub.exe       관리 창 · 게이트웨이 · 감독자
+├── Services\Trade\       Trade.exe
+├── Services\Manage\web\  통합 관리 화면
+├── Installer\            Prompt Queue · LITE LocalAI 설치 파일
+└── Updates\              서비스별 업데이트 패키지
+
+<span class="c">소스 (github.com/blendk0/lite-hub)</span>
+├── hub\                  허브
+├── apps\Prompt Queue\    Prompt Queue
+├── apps\trade\           Trade
+├── apps\LITE LocalAI\    LITE LocalAI
+└── installer\            설치 프로그램</pre>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap split">
+  <div>
+    <h2>설치</h2>
+    <p class="lead">Windows 10/11. 관리자 권한 없이 사용자별로 설치됩니다.</p>
+    <ul class="facts">
+      <li><b>서버 PC</b><span>허브 + Prompt Queue + 통합 관리. 사용자 지정으로 Trade · LITE LocalAI 추가.</span></li>
+      <li><b>연결만</b><span>다른 PC 의 허브를 Tailscale 주소로 엽니다. 이 PC 에서는 서버를 돌리지 않습니다.</span></li>
+    </ul>
+  </div>
+  <div>
+<pre><span class="c"># 설치 파일 만들기 (소스에서)</span>
+powershell -ExecutionPolicy Bypass -File build.ps1
+<span class="c"># → dist\LITEHub-Setup-2.0.0.exe</span>
+
+<span class="c"># 조용한 설치</span>
+LITEHub-Setup-2.0.0.exe /VERYSILENT ^
+  /COMPONENTS="hub,pq,manage" /TASKS="autostart,watchdog"
+
+<span class="c"># 연결만</span>
+LITEHub-Setup-2.0.0.exe /TYPE=client /REMOTE=https://&lt;PC&gt;.ts.net/</pre>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>LITE GAMES · LITE Hub</span><a href="https://github.com/blendk0/lite-hub">GitHub</a><a href="fonts/LICENSE.txt">Pretendard (OFL)</a></div></footer>
+</body>
+</html>
